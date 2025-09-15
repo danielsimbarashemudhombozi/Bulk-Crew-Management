@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "MMS API Collection",
+    "description": "Bulk Crew Assignment Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Obtain JWT Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/token/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "token", ""]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('accessToken', response.access);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Refresh JWT Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/token/refresh/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "token", "refresh", ""]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"your_refresh_token_here\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "List Events",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/events/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", ""]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Summer Concert\",\n  \"venue\": \"Central Park\",\n  \"start_datetime\": \"2024-07-15T19:00:00Z\",\n  \"end_datetime\": \"2024-07-15T23:00:00Z\",\n  \"notes\": \"Annual summer concert event\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Event Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/events/1/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events", "1", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Event Roles",
+      "item": [
+        {
+          "name": "List Event Roles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/event-roles/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "event-roles", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Event Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/event-roles/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "event-roles", ""]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": 1,\n  \"role\": 1,\n  \"slots\": 3\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crew Members",
+      "item": [
+        {
+          "name": "List Crew Members",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/crew/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crew", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Crew Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/crew/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crew", ""]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"+1-555-123-4567\",\n  \"notes\": \"Experienced sound engineer\",\n  \"active\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "item": [
+        {
+          "name": "List Roles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/roles/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "roles", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/roles/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "roles", ""]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sound Engineer\",\n  \"description\": \"Responsible for audio equipment and sound quality\",\n  \"default_slots\": 2\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "item": [
+        {
+          "name": "List Assignments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assignments", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assignments", ""]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_role\": 1,\n  \"crew_member\": 1,\n  \"assigned_by\": \"Event Manager\",\n  \"notes\": \"Assigned during planning meeting\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Assignment",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/1/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assignments", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Bulk Assign Crew Members",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assignments/bulk-assign/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assignments", "bulk-assign", ""]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assigned_by\": \"Event Manager\",\n  \"assignments\": [\n    {\n      \"event_id\": 1,\n      \"role_id\": 1,\n      \"crew_member_id\": 1\n    },\n    {\n      \"event_id\": 1,\n      \"role_id\": 2,\n      \"crew_member_id\": 2\n    },\n    {\n      \"event_id\": 1,\n      \"role_id\": 1,\n      \"crew_member_id\": 3\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
